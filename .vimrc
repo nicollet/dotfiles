@@ -113,6 +113,11 @@ augroup bash
 	au BufNewFile,BufRead bash-fc* call RemapEnter()
 augroup end
 
+augroup Terminal
+	au!
+	au TerminalWinOpen * setl listchars-=trail:.
+augroup end
+
 set hidden
 
 nnoremap ' `
@@ -135,13 +140,7 @@ nnoremap <silent> <Leader>sn :call Number()<CR>
 
 def! OpenVimrc()
   # open vimrc on the right side if screen is vertically split.
-  const far_right = winnr("3l")
-	if far_right != 1
-		:3 wincmd l # go to the right
-		exe "e $MYVIMRC"
-		return
-	endif
-	exe "vs $MYVIMRC" # vsplit and open .vimrc
+  exe "e $MYVIMRC"
 enddef
 
 " open vimrc more easily
@@ -397,6 +396,16 @@ set display=truncate
 " reduce timeouts a bit
 set timeoutlen=1000
 
+if has('gui_running')
+	colorscheme sorbet
+	set guifont=Monospace
+	set guioptions-=T
+	set guioptions-=r
+	set guioptions-=R
+	set guioptions-=l
+	set guioptions-=L
+	set guioptions-=m
+endif
 
 if v:version > 703 || v:version == 703 && has("patch541")
 	set formatoptions+=j " Delete comment character when joining commented lines
