@@ -127,6 +127,7 @@ set -o vi
 # NC='\[\e[0m\]'
 source $HOME/bin/func.sh
 prepend PATH "$HOME/bin"
+prepend PATH /snap/bin
 
 # p=""
 # while read -r -d: dir ; do
@@ -187,3 +188,14 @@ bind '"\C-of": "\C-x2\e^\er"'
 bind '"\C-oo": operate-and-get-next'
 
 bind -m vi-insert '"jk": vi-movement-mode'
+
+# Pi
+export PATH="/home/xa/.local/share/pi-node/node-v22.22.3-linux-x64/bin:$PATH"
+
+# User binaries (hugo, etc.). ~/.profile only covers login shells, so npm
+# scripts run via non-interactive `sh -c` would not see these.
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) PATH="$HOME/.local/bin:$PATH" ;; esac
+export PATH
+
+# Default libvirt connection
+export LIBVIRT_DEFAULT_URI="qemu:///system"

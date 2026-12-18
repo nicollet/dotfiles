@@ -394,10 +394,10 @@ endfor
 set display=truncate
 
 " reduce timeouts a bit
-set timeoutlen=1000
+set timeoutlen=1500
 
+colorscheme sorbet
 if has('gui_running')
-	colorscheme sorbet
 	set guifont=Monospace
 	set guioptions-=T
 	set guioptions-=r
@@ -562,5 +562,11 @@ endif
 imap <C-L>w <Plug>(copilot-accept-word)
 imap <C-L>[ <Plug>(copilot-previous)
 imap <C-L>] <Plug>(copilot-next)
+
+" shift + enter should work.
+let &t_TI = "\<Esc>[>4;2m"
+let &t_TE = "\<Esc>[>4;m"
+tnoremap <S-CR> <Esc>[13;2u
+
 
 " vim: set list ts=2 sw=2:
